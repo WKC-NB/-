@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国内游戏流水数据中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #165DFF 0%, #36CFC9 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark">
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 z-50 bg-white card-shadow">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-gamepad text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-primary">游戏流水数据中心</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <span class="cursor-pointer hover:text-primary">首页</span>
+                <span class="cursor-pointer hover:text-primary">手游榜单</span>
+                <span class="cursor-pointer hover:text-primary">端游榜单</span>
+                <span class="cursor-pointer hover:text-primary">数据趋势</span>
+                <span class="cursor-pointer hover:text-primary">关于</span>
+            </div>
+            <button class="md:hidden text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- banner -->
+    <div class="gradient-bg text-white py-10 md:py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl md:text-4xl font-bold mb-3">国内游戏实时流水数据</h2>
+            <p class="opacity-90 max-w-2xl mx-auto">汇聚国内手游、端游、二次元、休闲等全品类流水统计，数据每日更新，真实参考</p>
+        </div>
+    </div>
+
+    <!-- 筛选与搜索 -->
+    <section class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-lg p-4 card-shadow mb-6">
+            <div class="flex flex-col md:flex-row gap-4 justify-between">
+                <!-- 时间切换 -->
+                <div class="flex gap-2">
+                    <button class="time-btn bg-primary text-white px-4 py-2 rounded">日流水</button>
+                    <button class="time-btn bg-gray-200 px-4 py-2 rounded">周流水</button>
+                    <button class="time-btn bg-gray-200 px-4 py-2 rounded">月流水</button>
+                </div>
+                <!-- 游戏类型筛选 -->
+                <select id="typeFilter" class="border rounded px-3 py-2 outline-none focus:border-primary">
+                    <option value="all">全品类</option>
+                    <option value="手游">手游</option>
+                    <option value="端游">端游</option>
+                    <option value="二次元">二次元</option>
+                    <option value="休闲">休闲</option>
+                </select>
+                <!-- 搜索 -->
+                <div class="relative">
+                    <input id="searchInput" type="text" placeholder="搜索游戏名称" class="border rounded pl-10 pr-4 py-2 w-full md:w-60 outline-none focus:border-primary">
+                    <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据总览 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white rounded-lg p-5 card-shadow">
+                <p class="text-gray-500">今日总流水估算</p>
+                <h3 class="text-2xl font-bold text-primary mt-2">¥ 8.26 亿</h3>
+            </div>
+            <div class="bg-white rounded-lg p-5 card-shadow">
+                <p class="text-gray-500">TOP10占比</p>
+                <h3 class="text-2xl font-bold text-primary mt-2">68.3%</h3>
+            </div>
+            <div class="bg-white rounded-lg p-5 card-shadow">
+                <p class="text-gray-500">上榜游戏数量</p>
+                <h3 class="text-2xl font-bold text-primary mt-2">326 款</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏流水榜单 -->
+    <section class="container mx-auto px-4 pb-16">
+        <div class="bg-white rounded-lg p-4 card-shadow overflow-hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg">游戏流水排行榜</h3>
+                <p class="text-sm text-gray-500">数据更新时间：2025-12-19 08:30</p>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b">
+                            <th class="py-3 px-4 font-semibold">排名</th>
+                            <th class="py-3 px-4 font-semibold">游戏名称</th>
+                            <th class="py-3 px-4 font-semibold">类型</th>
+                            <th class="py-3 px-4 font-semibold">开发商</th>
+                            <th class="py-3 px-4 font-semibold">日流水(元)</th>
+                            <th class="py-3 px-4 font-semibold">环比</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingTable">
+                        <!-- 数据行 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8 mt-10">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2025 游戏流水数据中心 | 本数据仅供参考，不代表官方真实数据</p>
+            <p class="text-gray-400 text-sm mt-2">仅用于学习展示，非商业用途</p>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟游戏流水数据
+        const gameData = [
+            { rank: 1, name: "王者荣耀", type: "手游", company: "腾讯", flow: "281,562,310", change: "+2.3%" },
+            { rank: 2, name: "和平精英", type: "手游", company: "腾讯", flow: "216,892,105", change: "+1.8%" },
+            { rank: 3, name: "原神", type: "二次元", company: "米哈游", flow: "185,412,633", change: "-0.5%" },
+            { rank: 4, name: "梦幻西游", type: "端游", company: "网易", flow: "121,593,244", change: "+3.1%" },
+            { rank: 5, name: "崩坏：星穹铁道", type: "二次元", company: "米哈游", flow: "98,752,361", change: "+5.2%" },
+            { rank: 6, name: "穿越火线", type: "端游", company: "腾讯", flow: "75,421,698", change: "-1.2%" },
+            { rank: 7, name: "蛋仔派对", type: "休闲", company: "网易", flow: "68,932,145", change: "+4.5%" },
+            { rank: 8, name: "问道", type: "手游", company: "吉比特", flow: "52,361,784", change: "-2.8%" },
+            { rank: 9, name: "金铲铲之战", type: "手游", company: "腾讯", flow: "41,523,698", change: "+0.9%" },
+            { rank: 10, name: "逆水寒", type: "端游", company: "网易", flow: "36,852,147", change: "-3.3%" },
+            { rank: 11, name: "明日方舟", type: "二次元", company: "鹰角网络", flow: "32,145,698", change: "+1.5%" },
+            { rank: 12, name: "开心消消乐", type: "休闲", company: "乐元素", flow: "25,478,963", change: "-0.7%" }
+        ];
+
+        // 渲染表格
+        function renderTable(data) {
+            const tbody = document.getElementById('rankingTable');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b hover:bg-gray-50';
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <span class="${item.rank <= 3 ? 'text-primary font-bold' : ''}">${item.rank}</span>
+                    </td>
+                    <td class="py-3 px-4 font-medium">${item.name}</td>
+                    <td class="py-3 px-4">${item.type}</td>
+                    <td class="py-3 px-4">${item.company}</td>
+                    <td class="py-3 px-4 font-semibold">${item.flow}</td>
+                    <td class="py-3 px-4 ${item.change.startsWith('+') ? 'text-green-500' : 'text-red-500'}">${item.change}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 初始渲染
+        window.onload = function() {
+            renderTable(gameData);
+
+            // 时间按钮切换
+            const timeBtns = document.querySelectorAll('.time-btn');
+            timeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    timeBtns.forEach(b => b.classList.remove('bg-primary', 'text-white'));
+                    timeBtns.forEach(b => b.classList.add('bg-gray-200'));
+                    btn.classList.remove('bg-gray-200');
+                    btn.classList.add('bg-primary', 'text-white');
+                });
+            });
+
+            // 搜索功能
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                const key = e.target.value.toLowerCase();
+                const filterData = gameData.filter(item => item.name.toLowerCase().includes(key));
+                renderTable(filterData);
+            });
+
+            // 类型筛选
+            const typeFilter = document.getElementById('typeFilter');
+            typeFilter.addEventListener('change', (e) => {
+                const type = e.target.value;
+                const filterData = type === 'all' ? gameData : gameData.filter(item => item.type === type);
+                renderTable(filterData);
+            });
+        }
+    </script>
+</body>
+</html>
